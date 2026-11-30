@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, Noto_Naskh_Arabic, Outfit } from "next/font/google";
+import { Fraunces, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -22,10 +23,13 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const naskh = Noto_Naskh_Arabic({
+const naskh = localFont({
+  src: [
+    { path: "./fonts/noto-naskh-arabic-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/noto-naskh-arabic-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/noto-naskh-arabic-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["500", "600", "700"],
   display: "swap",
 });
 
