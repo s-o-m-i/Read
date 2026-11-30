@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
       { source: "/zikr-counter", destination: "/", permanent: true },
       { source: "/online-tasbih-counter", destination: "/", permanent: true },
       { source: "/tasbeeh-counter", destination: "/", permanent: true },
+      { source: "/dua-qunoot", destination: "/duas/dua-qunoot", permanent: true },
     ];
   },
 };

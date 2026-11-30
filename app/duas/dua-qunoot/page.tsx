@@ -8,7 +8,7 @@ import { CopyButton, PrintPdfButton } from "./CopyButton";
 const title = "Dua Qunoot in Arabic, Transliteration and English Translation (Witr & Hanafi)";
 const description =
   "Dua Qunoot in Arabic, simple Roman English transliteration and English translation. Both wordings — Allahumma ihdini (al-Hasan) and the Hanafi Allahumma inna nasta'inuka — with when to recite it in Witr, step-by-step method, and PDF.";
-const canonical = `${SITE_URL}/dua-qunoot`;
+const canonical = `${SITE_URL}/duas/dua-qunoot`;
 
 export const metadata: Metadata = {
   title,
