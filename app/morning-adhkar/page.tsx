@@ -57,6 +57,7 @@ export default function MorningAdhkarPage() {
           <li><TextLink href="/dhikr/ayat-al-kursi">Ayat al-Kursi</TextLink></li>
           <li><TextLink href="/dhikr">The dhikr library</TextLink></li>
           <li><TextLink href="/id/dzikir-pagi">Dzikir pagi in Indonesian</TextLink></li>
+          <li><TextLink href="/duas">Browse all daily duas →</TextLink></li>
         </ul>
       </section>
       <FaqList items={morningFaqs} />

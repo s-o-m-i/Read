@@ -12,6 +12,8 @@ const columns = [
       ["/durood-counter", "Durood counter"],
       ["/morning-adhkar", "Morning adhkar"],
       ["/dhikr-after-salah", "Dhikr after salah"],
+      ["/duas", "Duas"],
+      ["/duas/dua-qunoot", "Dua Qunoot"],
     ],
   },
   {

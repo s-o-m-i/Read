@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   BookMarked,
   BookOpen,
+  ScrollText,
   CircleDot,
   Clock,
   Gauge,
@@ -689,6 +690,21 @@ export default function HomePage() {
                 </li>
               );
             })}
+            <li>
+              <div className="flex h-full items-center gap-4 rounded-[1.5rem] border border-[var(--line)] bg-[var(--bg)] p-5 sm:flex-col sm:items-start sm:p-6">
+                <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--navy)] text-[#e3c77f]">
+                  <ScrollText size={22} />
+                </span>
+                <span className="flex flex-1 flex-col gap-2">
+                  <Link href="/duas" className="font-display text-lg leading-snug text-[var(--ink)]">Daily Duas</Link>
+                  <span className="text-sm leading-6 text-[var(--muted)]">Daily Islamic duas in Arabic with transliteration and English translation.</span>
+                  <Link href="/duas/dua-qunoot" className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--sage)]">
+                    Dua Qunoot
+                    <ArrowRight aria-hidden size={13} />
+                  </Link>
+                </span>
+              </div>
+            </li>
           </ul>
           <p className="mt-8 rounded-2xl bg-[var(--band)] px-5 py-4 text-sm leading-6">
             Morning and evening sets also have their own pages: <Link href="/morning-adhkar" className={textLink}>morning adhkar</Link> and <Link href="/evening-adhkar" className={textLink}>evening adhkar</Link>.

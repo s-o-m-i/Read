@@ -38,6 +38,9 @@ export default function AdhkarPage() {
           ))}
         </ul>
       </section>
+      <p>
+        <Link href="/duas">Browse all daily duas →</Link>
+      </p>
     </PageShell>
   );
 }

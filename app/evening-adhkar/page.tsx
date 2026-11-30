@@ -50,6 +50,7 @@ export default function EveningAdhkarPage() {
           <li><TextLink href="/dhikr-after-salah">Dhikr after salah</TextLink></li>
           <li><TextLink href="/#counter">Dhikr counter</TextLink></li>
           <li><TextLink href="/id/dzikir-petang">Dzikir petang</TextLink></li>
+          <li><TextLink href="/duas">Browse all daily duas →</TextLink></li>
         </ul>
       </section>
       <FaqList items={eveningFaqs} />

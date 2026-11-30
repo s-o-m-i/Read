@@ -237,6 +237,9 @@ export default function DuaQunootPage() {
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
       <header>
+        <p className="mb-4">
+          <TextLink href="/duas">← All Duas</TextLink>
+        </p>
         <h1 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
         <p className="mt-4 text-sm">
           <strong>Last updated:</strong>
@@ -731,6 +734,9 @@ export default function DuaQunootPage() {
           </em>
         </p>
       </section>
+      <p className="text-sm">
+        <TextLink href="/duas">More duas</TextLink>
+      </p>
     </PageShell>
   );
 }

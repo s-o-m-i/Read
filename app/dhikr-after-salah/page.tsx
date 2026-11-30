@@ -40,6 +40,9 @@ export default function AfterSalahPage() {
         </ul>
       </section>
       <FaqList items={salahFaqs} />
+      <p>
+        <TextLink href="/duas">Browse all daily duas →</TextLink>
+      </p>
     </PageShell>
   );
 }
