@@ -598,6 +598,11 @@ export default function RamadanDhikrGuide() {
               Asmaul Husna Guide
             </Link>
           </div>
+          <p className="text-sm text-gray-700 dark:text-gray-300">
+            <Link href="/laylatul-qadr-dua-dhikr" className="underline">Laylatul Qadr duas</Link>
+            {" · "}
+            <Link href="/duas" className="underline">Daily duas</Link>
+          </p>
         </section>
 
         {/* SCHEMA MARKUP FOR SEO */}

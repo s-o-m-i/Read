@@ -176,7 +176,7 @@ export default function Page() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/id/durood-counter"
+                  href="/durood-counter"
                   className="text-emerald-600 font-semibold"
                 >
                   Durood Counter
@@ -184,7 +184,7 @@ export default function Page() {
               </li>
               <li>
                 <Link
-                  href="/id/istighfar-counter"
+                  href="/istighfar-counter"
                   className="text-emerald-600 font-semibold"
                 >
                   Istighfar Counter
