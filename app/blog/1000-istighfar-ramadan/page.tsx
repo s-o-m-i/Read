@@ -43,7 +43,7 @@ export default function BlogPost1000Istighfar() {
     <main className="bg-white dark:bg-gray-900">
       {/* HERO BANNER */}
       <section className="bg-gradient-to-r from-green-600 to-cyan-600 dark:from-green-700 dark:to-cyan-700 py-12 px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+        <div className="mx-auto w-full max-w-[96rem] text-center space-y-4">
           {/* <div className="text-5xl font-bold mb-2 text-white">1000</div> */}
           <h1 className="text-4xl sm:text-5xl font-bold text-white">
             1000 Istighfar in Ramadan
@@ -66,7 +66,7 @@ export default function BlogPost1000Istighfar() {
       </section>
 
       {/* CONTENT */}
-      <article className="max-w-4xl mx-auto px-4 py-12 space-y-10 text-gray-700 dark:text-gray-300">
+      <article className="site-container py-12 space-y-10 text-gray-700 dark:text-gray-300">
         {/* INTRO */}
         <section className="space-y-4">
           <p className="text-lg">

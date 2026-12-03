@@ -115,7 +115,7 @@ const faqs = [
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-5xl px-4 py-8">
+    <article className="site-container py-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",

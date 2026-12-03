@@ -44,7 +44,7 @@ export default function RamadanDhikrGuide() {
     <main className="bg-white dark:bg-gray-900">
       {/* HERO BANNER */}
       <section className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-700 dark:to-teal-700 py-12 px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+        <div className="mx-auto w-full max-w-[96rem] text-center space-y-4">
           <h1 className="text-4xl sm:text-5xl font-bold text-white">
             Best Dhikr in Ramadan 2026
           </h1>
@@ -63,7 +63,7 @@ export default function RamadanDhikrGuide() {
       </section>
 
       {/* CONTENT */}
-      <article className="max-w-4xl mx-auto px-4 py-12 space-y-12 text-gray-700 dark:text-gray-300">
+      <article className="site-container py-12 space-y-12 text-gray-700 dark:text-gray-300">
         {/* TABLE OF CONTENTS */}
         <nav className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">

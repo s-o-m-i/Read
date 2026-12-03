@@ -50,7 +50,7 @@ const faqs = [
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
   const { sent } = await searchParams;
   return (
-    <article className="mx-auto max-w-5xl px-4 py-8">
+    <article className="site-container py-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",

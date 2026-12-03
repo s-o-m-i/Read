@@ -200,13 +200,13 @@ const td = "border-b border-[var(--line)] px-3 py-3 align-top whitespace-normal 
 
 export default function DuasPage() {
   return (
-    <div id="top" className="mx-auto max-w-6xl px-4 py-8">
+    <div id="top" className="site-container py-8">
       <JsonLd data={pageSchema} />
       <JsonLd data={faqSchema} />
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Duas" }]} />
 
-      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,48rem)_16rem] lg:items-start lg:justify-center lg:gap-10">
-        <div className="min-w-0 max-w-[48rem] space-y-10">
+      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
+        <div className="min-w-0 space-y-10">
           <header className="space-y-6">
             <h1 className="font-display text-[2rem] leading-tight sm:text-5xl">{h1}</h1>
             <section id="quick-answer" className="rounded-3xl border border-[var(--line)] border-l-4 border-l-[var(--gold)] bg-[var(--bg-elevated)] p-5 sm:p-6">

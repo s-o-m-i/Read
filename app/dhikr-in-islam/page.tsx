@@ -18,7 +18,7 @@ export default function DhikrInIslamPage() {
     <main className="bg-white dark:bg-gray-900 min-h-screen">
       {/* HERO */}
       <section className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-700 dark:to-indigo-700 py-12 px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+        <div className="mx-auto w-full max-w-[96rem] text-center space-y-4">
           <h1 className="text-4xl sm:text-5xl font-bold text-white">
             Dhikr in Islam: Meaning, Benefits, Types & Daily Practice Guide
           </h1>
@@ -29,7 +29,7 @@ export default function DhikrInIslamPage() {
       </section>
 
       {/* TABLE OF CONTENTS */}
-      <section className="max-w-4xl mx-auto px-4 py-8">
+      <section className="site-container py-8">
         <div className="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-600 p-6 rounded-lg">
           <h2 className="text-xl font-bold text-blue-900 dark:text-blue-300 mb-4">Quick Navigation</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-blue-800 dark:text-blue-200">
@@ -78,7 +78,7 @@ export default function DhikrInIslamPage() {
       </section>
 
       {/* MAIN CONTENT */}
-      <article className="max-w-4xl mx-auto px-4 py-8 prose dark:prose-invert max-w-none space-y-8">
+      <article className="site-container py-8 prose dark:prose-invert max-w-none space-y-8">
         {/* WHAT IS DHIKR */}
         <section id="what-is-dhikr">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
@@ -616,7 +616,7 @@ export default function DhikrInIslamPage() {
 
       {/* CTA SECTION */}
       <section className="bg-blue-50 dark:bg-blue-900/20 py-12 px-4 mt-12">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+        <div className="mx-auto w-full max-w-[96rem] text-center space-y-4">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
             Ready to Transform Your Dhikr Practice?
           </h2>
@@ -647,7 +647,7 @@ export default function DhikrInIslamPage() {
       </section>
 
       {/* RELATED CONTENT */}
-      <section className="max-w-4xl mx-auto px-4 py-12 space-y-6">
+      <section className="site-container py-12 space-y-6">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Resources</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link

@@ -98,7 +98,7 @@ export default async function AsmaulHusnaDetailPage({ params }: { params: Promis
   return (
     <main className="bg-white dark:bg-gray-900 min-h-screen">
       {/* BREADCRUMB */}
-      <nav className="max-w-4xl mx-auto px-4 pt-6 pb-3">
+      <nav className="site-container pt-6 pb-3">
         <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
           <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400">Home</Link>
           <span>/</span>
@@ -109,7 +109,7 @@ export default async function AsmaulHusnaDetailPage({ params }: { params: Promis
       </nav>
 
       {/* MAIN CONTENT */}
-      <article className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+      <article className="site-container py-8 space-y-8">
         
         {/* HEADER - ARABIC & TRANSLITERATION */}
         <header className="text-center space-y-4 pb-6 border-b-2 border-emerald-200 dark:border-emerald-800">

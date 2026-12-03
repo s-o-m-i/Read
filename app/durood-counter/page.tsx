@@ -73,7 +73,7 @@ export default function DuroodPage() {
         </section>
 
         {/* CONTENT SECTION */}
-        <section className="max-w-5xl mx-auto px-4 py-12 space-y-10">
+        <section className="site-container py-12 space-y-10">
           {/* INTRO */}
           <div className="space-y-4 text-gray-700 dark:text-gray-300">
             <p>

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default function AsmaulHusnaPage() {
   return (
     <main className="min-h-screen">
-      <section className="max-w-6xl mx-auto px-4 pt-8 pb-4 space-y-6">
+      <section className="site-container pt-8 pb-4 space-y-6">
         <h1 className="text-3xl font-semibold text-gray-900 dark:text-gray-100 text-center">
           Complete List of the 99 Names of Allah
         </h1>
@@ -44,7 +44,7 @@ export default function AsmaulHusnaPage() {
         <AsmaulHusnaGrid data={asmaulHusnaData} />
       </section>
 
-      <article className="max-w-4xl mx-auto px-4 py-12 space-y-8">
+      <article className="site-container py-12 space-y-8">
         {/* WHAT IS ASMAUL HUSNA SECTION */}
         <section className="space-y-4">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
@@ -213,7 +213,7 @@ export default function AsmaulHusnaPage() {
       </article>
 
       {/* CTA SECTION */}
-      <section className="max-w-6xl mx-auto px-4 py-12 text-center space-y-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg">
+      <section className="site-container py-12 text-center space-y-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
           Enhance Your Practice with Digital Tools
         </h2>

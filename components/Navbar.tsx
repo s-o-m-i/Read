@@ -53,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header className={`sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur-md ${pastHero || open ? "nav-solid" : ""}`}>
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Primary">
+      <nav className="site-container flex items-center justify-between gap-4 py-3" aria-label="Primary">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Tasbih Hub home">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg-elevated)] shadow-sm ring-1 ring-[var(--line)]">
             <Image src="/images/tasbih.png" alt="" width={28} height={28} priority />

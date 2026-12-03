@@ -79,7 +79,7 @@ export default function Page() {
         </section>
 
         {/* CONTENT SECTION */}
-        <section className="max-w-5xl mx-auto px-4 py-12 space-y-10 text-gray-700 dark:text-gray-300">
+        <section className="site-container py-12 space-y-10 text-gray-700 dark:text-gray-300">
           <div className="text-right text-sm">
             <Link href="/" className="text-emerald-600 hover:underline">EN</Link>
             {" | "}

@@ -53,7 +53,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <div className="site-container py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }, { name: blog.title }]} />
       <article className="mt-6">

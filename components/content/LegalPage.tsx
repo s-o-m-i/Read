@@ -21,7 +21,7 @@ export default function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10">
+    <article className="site-container py-10">
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: title }]} />
       <header className="mt-6">
         <h1 className="font-display text-4xl sm:text-5xl">{title}</h1>

@@ -26,7 +26,7 @@ export default function EidUlAdhaPage() {
   return (
     <div className="bg-white dark:bg-gray-900 min-h-screen">
       <article
-        className="mx-auto max-w-3xl px-4 py-10
+        className="site-container py-10
                    text-gray-900 dark:text-gray-100"
         itemScope
         itemType="https://schema.org/BlogPosting"

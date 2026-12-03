@@ -22,7 +22,7 @@ export default function BlogIndex({ cards }: { cards: BlogCard[] }) {
   );
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
+    <div className="site-container py-10">
       <header className="mb-8">
         <h1 className="font-display text-4xl">Blog</h1>
         <p className="mt-3 text-[var(--muted)]">Articles on dhikr, adhkar, tasbih, istighfar, durood, and Ramadan. Each one links back to a tool you can use the same day.</p>

@@ -55,7 +55,7 @@ export default function Footer() {
   return (
     <footer className="relative mt-8 overflow-hidden bg-[#071832] text-[#e9edf3]">
       <div aria-hidden className="geo-pattern pointer-events-none absolute inset-0 opacity-[0.07]" />
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-16">
+      <div className="site-container relative grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4 lg:grid-cols-12 lg:gap-8 lg:py-16">
         <div className="col-span-2 md:col-span-4 lg:col-span-4">
           <Link href="/" className="inline-flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#fcfaf5]">
@@ -89,7 +89,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="relative border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-sm text-[#9aa6b8] sm:px-6 lg:px-8">
+        <p className="site-container py-6 text-center text-sm text-[#9aa6b8]">
           © {new Date().getFullYear()} Tasbih Hub. Your progress is stored locally on this device.
         </p>
       </div>

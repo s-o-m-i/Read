@@ -10,7 +10,7 @@ export default function PageShell({
   children: ReactNode;
 }) {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-8">
+    <article className="site-container py-8">
       {crumbs && (
         <div className="mb-6">
           <Breadcrumbs items={crumbs} />

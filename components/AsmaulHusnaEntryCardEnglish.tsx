@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function AsmaulHusnaEntryCardEnglish() {
   return (
-    <section className="max-w-5xl mx-auto px-4 py-10">
+    <section className="site-container py-10">
       <div className="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border border-emerald-200 dark:border-emerald-700 rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow">
         <div className="space-y-4">
           {/* Title */}
