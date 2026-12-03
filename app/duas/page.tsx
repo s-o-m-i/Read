@@ -781,6 +781,13 @@ export default function DuasPage() {
               <TextLink href="/duas/dua-qunoot">Dua Qunoot — Arabic, Transliteration and English Translation (Witr & Hanafi)</TextLink>
               {` — our full guide, with both wordings, line-by-line translation, and the step-by-step Witr method.`}
             </p>
+            <Link
+              href="/duas/sayyidul-istighfar"
+              className="block rounded-3xl border border-[var(--line)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--gold-soft)]"
+            >
+              <span className="font-display text-2xl text-[var(--ink)]">Sayyidul Istighfar</span>
+              <span className="mt-2 block leading-[1.7]">The master dua for forgiveness — full Arabic text, transliteration, English translation, word-by-word meaning, benefits and when to recite it. (Sahih al-Bukhari 6306)</span>
+            </Link>
             <Link href="/" className="inline-flex min-h-11 items-center rounded-full bg-[var(--green)] px-5 py-2.5 text-sm text-[#f7f3ea] dark:text-[#14241c]">
               Practise today&apos;s dua — open the counter
             </Link>

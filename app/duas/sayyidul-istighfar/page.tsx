@@ -300,6 +300,9 @@ export default function SayyidulIstighfarPage() {
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
       <header className="space-y-4">
+        <p>
+          <TextLink href="/duas">← All Duas</TextLink>
+        </p>
         <h1 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
         <p>
           <strong>Sayyidul Istighfar</strong>
@@ -691,6 +694,9 @@ export default function SayyidulIstighfarPage() {
           <li>Quran: Surah Nuh 71:10–12; Surah Az-Zumar 39:53; Surah An-Nisa 4:110; Surah Al-Anbiya 21:87</li>
         </ul>
       </section>
+      <p className="text-sm">
+        <TextLink href="/duas">More duas</TextLink>
+      </p>
     </PageShell>
   );
 }
