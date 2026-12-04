@@ -217,6 +217,12 @@ const pillarCards = [
     description:
       "Rabbir hamhuma in Arabic, transliteration and translation — plus duas for deceased parents, health, and visiting the grave.",
   },
+  {
+    href: "/duas/dua-for-ramadan",
+    title: "Dua for Ramadan",
+    description:
+      "Iftar, suhoor, Laylatul Qadr, taraweeh, ashra and forgiveness — every dua of Ramadan in Arabic, transliteration and translation.",
+  },
 ];
 
 function ToTop() {
