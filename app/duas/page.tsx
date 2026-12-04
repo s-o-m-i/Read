@@ -247,6 +247,12 @@ const pillarCards = [
     description:
       "Duas for shifa, healing, pain, recovery and good health — with Arabic, transliteration and translation, and every source checked.",
   },
+  {
+    href: "/duas/dua-for-marriage",
+    title: "Dua for Marriage",
+    description:
+      "Duas for marriage and a righteous spouse — with Arabic, transliteration and translation, and every source checked.",
+  },
 ];
 
 function ToTop() {
