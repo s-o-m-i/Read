@@ -241,6 +241,12 @@ const pillarCards = [
     description:
       "Duas for rizq, wealth, provision and debt relief — with Arabic, transliteration and translation, and every source checked.",
   },
+  {
+    href: "/duas/dua-for-shifa",
+    title: "Dua for Shifa",
+    description:
+      "Duas for shifa, healing, pain, recovery and good health — with Arabic, transliteration and translation, and every source checked.",
+  },
 ];
 
 function ToTop() {
