@@ -237,6 +237,9 @@ export default function DuaQunootPage() {
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
       <header>
+        <div className="mb-4">
+          <PrintPdfButton />
+        </div>
         <p className="mb-4">
           <TextLink href="/duas">← All Duas</TextLink>
         </p>
@@ -667,7 +670,6 @@ export default function DuaQunootPage() {
       <section id="pdf" className="scroll-mt-24 space-y-4">
         <h2 className="font-display text-3xl">12. Dua Qunoot PDF download</h2>
         <p>{`Many readers search for "dua qunoot pdf" because they want to print it or read it offline.`}</p>
-        <PrintPdfButton />
       </section>
 
       <section id="faq" className="scroll-mt-24 space-y-4">

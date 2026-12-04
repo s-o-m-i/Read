@@ -336,6 +336,7 @@ export default function IstikharaDuaPage() {
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
       <header className="space-y-4">
+        <PrintPdfButton />
         <p>
           <TextLink href="/duas">← All Duas</TextLink>
         </p>
@@ -845,7 +846,6 @@ export default function IstikharaDuaPage() {
           (Ctrl+P or Cmd+P), then choose <strong>&quot;Save as PDF&quot;</strong> as the printer. That gives you the full Arabic text,
           transliteration, and translation on one page.
         </p>
-        <PrintPdfButton />
       </section>
 
       <section id="related" className="scroll-mt-24 space-y-4">

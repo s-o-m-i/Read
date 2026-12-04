@@ -795,6 +795,13 @@ export default function DuasPage() {
               <span className="font-display text-2xl text-[var(--ink)]">Istikhara Dua</span>
               <span className="mt-2 block leading-[1.7]">How to pray Salat al-Istikhara step by step — Arabic, transliteration, English translation, when to pray it, and whether you need a dream. (Sahih al-Bukhari 1166)</span>
             </Link>
+            <Link
+              href="/duas/dua-after-salah"
+              className="block rounded-3xl border border-[var(--line)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--gold-soft)]"
+            >
+              <span className="font-display text-2xl text-[var(--ink)]">Dua After Salah</span>
+              <span className="mt-2 block leading-[1.7]">What to say after Salah — the complete Sunnah adhkar after every fard prayer: Arabic, transliteration, translation, Ayat al-Kursi, Tasbih Fatima and the Fajr duas.</span>
+            </Link>
             <Link href="/" className="inline-flex min-h-11 items-center rounded-full bg-[var(--green)] px-5 py-2.5 text-sm text-[#f7f3ea] dark:text-[#14241c]">
               Practise today&apos;s dua — open the counter
             </Link>

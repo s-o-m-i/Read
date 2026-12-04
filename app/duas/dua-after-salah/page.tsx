@@ -332,6 +332,7 @@ export default function DuaAfterSalahPage() {
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
       <header className="space-y-4">
+        <PrintPdfButton />
         <p>
           <TextLink href="/duas">← All Duas</TextLink>
         </p>
@@ -773,7 +774,6 @@ export default function DuaAfterSalahPage() {
           in your browser and use <strong>Print → Save as PDF</strong> (or print it out). The page is laid out to print cleanly: the
           sequence, the Arabic, the transliteration and the translation, all in one place.
         </p>
-        <PrintPdfButton />
       </section>
 
       <section id="related" className="scroll-mt-24 space-y-4">

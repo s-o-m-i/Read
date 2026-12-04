@@ -15,6 +15,9 @@ export default function AfterSalahPage() {
         <p className="mt-4 text-lg text-[var(--muted)]">
           What to recite when the prayer ends: forgiveness three times, the peace supplication, then SubhanAllah, Alhamdulillah, and Allahu Akbar.
         </p>
+        <p className="mt-4">
+          <TextLink href="/duas/dua-after-salah">Read the full guide: Dua After Salah →</TextLink>
+        </p>
       </header>
       <section className="space-y-3">
         <h2 className="font-display text-3xl">What to recite after the prayer</h2>
