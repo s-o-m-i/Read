@@ -211,6 +211,12 @@ const pillarCards = [
     description:
       "The Prophet's travel dua in Arabic, transliteration and translation — plus duas for leaving home, plane, car and returning home.",
   },
+  {
+    href: "/duas/dua-for-parents",
+    title: "Dua for Parents",
+    description:
+      "Rabbir hamhuma in Arabic, transliteration and translation — plus duas for deceased parents, health, and visiting the grave.",
+  },
 ];
 
 function ToTop() {
