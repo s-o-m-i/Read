@@ -265,6 +265,12 @@ const pillarCards = [
     description:
       "Duas before and after eating — Bismillah, the after-meal dua, and duas for the host and for milk, with every source checked.",
   },
+  {
+    href: "/duas/dua-hajat",
+    title: "Dua for Hajat",
+    description:
+      "Dua for Hajat (Salat al-Hajah) — the prayer of need, how to pray it, and the duas to make, with every source checked.",
+  },
 ];
 
 function ToTop() {
