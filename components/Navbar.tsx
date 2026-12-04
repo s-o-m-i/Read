@@ -83,6 +83,13 @@ export default function Navbar() {
             <ThemeIcon size={17} />
           </button>
           <Link
+            href="/write-for-us"
+            aria-current={isActive("/write-for-us") ? "page" : undefined}
+            className="hidden min-h-10 items-center rounded-full border border-[var(--line)] bg-[var(--bg-elevated)]/70 px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--gold-soft)] xl:inline-flex"
+          >
+            Write for Us
+          </Link>
+          <Link
             href="/#counter"
             className="hidden min-h-10 items-center gap-1.5 rounded-full bg-[var(--brand)] px-4 text-sm font-semibold text-[var(--brand-contrast)] shadow-[0_8px_20px_-10px_rgba(11,37,69,0.6)] sm:inline-flex"
           >
@@ -123,8 +130,19 @@ export default function Navbar() {
             ))}
           </ul>
           <Link
+            href="/write-for-us"
+            className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--line)] text-sm font-semibold text-[var(--ink)] xl:hidden"
+            onClick={(event) => {
+              event.preventDefault();
+              setOpen(false);
+              router.push("/write-for-us");
+            }}
+          >
+            Write for Us
+          </Link>
+          <Link
             href="/#counter"
-            className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--brand)] text-sm font-semibold text-[var(--brand-contrast)] sm:hidden"
+            className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--brand)] text-sm font-semibold text-[var(--brand-contrast)] sm:hidden"
             onClick={(event) => {
               event.preventDefault();
               setOpen(false);
