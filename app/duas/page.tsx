@@ -223,6 +223,12 @@ const pillarCards = [
     description:
       "Iftar, suhoor, Laylatul Qadr, taraweeh, ashra and forgiveness — every dua of Ramadan in Arabic, transliteration and translation.",
   },
+  {
+    href: "/duas/dua-for-anxiety",
+    title: "Dua for Anxiety",
+    description:
+      "Duas for worry, stress, fear and depression — the Prophet's dua for anxiety, the dua of Yunus, the distress dua and the bedtime routine, with Arabic, transliteration and translation.",
+  },
 ];
 
 function ToTop() {
