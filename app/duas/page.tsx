@@ -259,6 +259,12 @@ const pillarCards = [
     description:
       "Duas for protection from evil eye, shaytan and harm — with Arabic, transliteration and translation, and every source checked.",
   },
+  {
+    href: "/duas/dua-for-eating",
+    title: "Dua for Eating",
+    description:
+      "Duas before and after eating — Bismillah, the after-meal dua, and duas for the host and for milk, with every source checked.",
+  },
 ];
 
 function ToTop() {
