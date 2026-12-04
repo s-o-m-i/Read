@@ -199,6 +199,12 @@ const pillarCards = [
     description:
       "Quran 2:255 in Arabic, transliteration and English translation — the greatest verse, its meaning, benefits, and when to read it.",
   },
+  {
+    href: "/duas/dua-for-sleeping",
+    title: "Dua for Sleeping",
+    description:
+      "Dua for sleeping in Arabic, transliteration and English translation — the Prophet's bedtime duas, Ayat al-Kursi, the three Quls and the waking dua.",
+  },
 ];
 
 function ToTop() {
