@@ -948,6 +948,11 @@ export default function DuasPage() {
         <SideContents items={nav} />
       </div>
       </Container>
+      <Container className="pb-16">
+        <p className="leading-[1.7]">
+          Looking for adhkar? Browse the <TextLink href="/adhkar">Adhkar hub</TextLink>
+        </p>
+      </Container>
     </div>
   );
 }
