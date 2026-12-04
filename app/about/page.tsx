@@ -215,6 +215,9 @@ export default function AboutPage() {
         <p className="mt-3">
           Corrections and questions go to <a className="underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>, or through the <Link href="/contact" className="underline">contact page</Link>. A message does not include the count stored on your device. Instagram, for now, is <a className="underline" href={SITE_INSTAGRAM} rel="me noopener noreferrer" target="_blank">this profile</a>.
         </p>
+        <p className="mt-3">
+          Want to write for TasbihHub? Read our <Link href="/write-for-us" className="underline">Write for Us</Link> page.
+        </p>
       </section>
 
       <section className="mt-12">

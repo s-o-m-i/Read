@@ -38,6 +38,7 @@ const columns = [
       ["/blog", "Blog"],
       ["/id/tasbih-counter", "Tasbih (Indonesia)"],
       ["/contact", "Contact"],
+      ["/write-for-us", "Write for Us"],
     ],
   },
   {

@@ -1006,6 +1006,9 @@ export default function DuasPage() {
         <p className="leading-[1.7]">
           Looking for adhkar? Browse the <TextLink href="/adhkar">Adhkar hub</TextLink>
         </p>
+        <p className="mt-4 leading-[1.7]">
+          Want to write for TasbihHub? Read our <TextLink href="/write-for-us">Write for Us</TextLink> page.
+        </p>
       </Container>
     </div>
   );
