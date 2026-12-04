@@ -229,6 +229,12 @@ const pillarCards = [
     description:
       "Duas for worry, stress, fear and depression — the Prophet's dua for anxiety, the dua of Yunus, the distress dua and the bedtime routine, with Arabic, transliteration and translation.",
   },
+  {
+    href: "/duas/dua-for-success",
+    title: "Dua for Success",
+    description:
+      "Duas for exams, studying, memory, results, interviews, jobs and business — with Arabic, transliteration and translation, and every source checked.",
+  },
 ];
 
 function ToTop() {
