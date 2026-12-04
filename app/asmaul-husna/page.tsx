@@ -4,9 +4,9 @@ import { asmaulHusnaData } from "./data/asmaulHusna";
 import AsmaulHusnaGrid from "./components/AsmaulHusnaGrid";
 
 export const metadata: Metadata = {
-  title: "Asmaul Husna: Complete Guide to 99 Names of Allah with Meanings | TasbihHub",
+  title: "Asmaul Husna: 99 Names of Allah with Meanings | TasbihHub",
   description:
-    "Discover the complete list of 99 Names of Allah (Asmaul Husna). Learn the meaning, benefits, and how to recite each divine name using our interactive tasbih counter. Islamic guide to knowing Allah's beautiful attributes.",
+    "The 99 Names of Allah (Asmaul Husna) with Arabic, transliteration, meaning and benefits — learn each name and recite it with the TasbihHub counter.",
   keywords: [
     "99 names of allah",
     "asmaul husna",
