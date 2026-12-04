@@ -12,7 +12,8 @@ const canonical = `${SITE_URL}/duas/dua-qunoot`;
 
 export const metadata: Metadata = {
   title,
-  description,
+  description:
+    "Dua Qunoot in Arabic, transliteration and English translation — both wordings (al-Hasan and Hanafi), with Witr method, when to recite it, and FAQs.",
   alternates: { canonical },
   openGraph: {
     title,

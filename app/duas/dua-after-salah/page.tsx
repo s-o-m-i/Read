@@ -14,7 +14,8 @@ const canonical = `${SITE_URL}/duas/dua-after-salah`;
 
 export const metadata: Metadata = {
   title,
-  description,
+  description:
+    "What to say after Salah: the complete Sunnah adhkar after every fard prayer — Arabic, transliteration, translation, Tasbih Fatima and Fajr duas.",
   alternates: { canonical },
   openGraph: {
     title,

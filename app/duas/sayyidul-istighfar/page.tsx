@@ -13,7 +13,8 @@ const canonical = `${SITE_URL}/duas/sayyidul-istighfar`;
 
 export const metadata: Metadata = {
   title,
-  description,
+  description:
+    "Sayyidul Istighfar in Arabic, transliteration and English translation — the master dua for forgiveness, with meaning, benefits and FAQs.",
   alternates: { canonical },
   openGraph: {
     title,

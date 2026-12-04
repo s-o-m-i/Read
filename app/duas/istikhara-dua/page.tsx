@@ -14,7 +14,8 @@ const canonical = `${SITE_URL}/duas/istikhara-dua`;
 
 export const metadata: Metadata = {
   title,
-  description,
+  description:
+    "Istikhara dua in Arabic, transliteration and English translation — how to pray Salat al-Istikhara step by step, when to pray it, and dreams.",
   alternates: { canonical },
   openGraph: {
     title,

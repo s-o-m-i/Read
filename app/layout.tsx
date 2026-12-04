@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Tasbih Hub",
   description: "Free online tasbih, istighfar, dhikr, and durood counters. Simple, mobile-friendly Islamic tools to track your daily zikr.",
+  robots: { index: true, follow: true },
   icons: {
     icon: "/favicon.ico",
     apple: "/images/tasbih.png",
