@@ -193,6 +193,12 @@ const pillarCards = [
     description:
       "What to say after Salah — the complete Sunnah adhkar after every fard prayer: Arabic, transliteration, translation, Ayat al-Kursi, Tasbih Fatima and the Fajr duas.",
   },
+  {
+    href: "/duas/ayat-al-kursi",
+    title: "Ayat al-Kursi",
+    description:
+      "Quran 2:255 in Arabic, transliteration and English translation — the greatest verse, its meaning, benefits, and when to read it.",
+  },
 ];
 
 function ToTop() {
