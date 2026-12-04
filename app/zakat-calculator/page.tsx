@@ -4,7 +4,7 @@ import PageShell, { TextLink } from "@/components/content/PageShell";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/i18n/locales";
 import { PrintPdfButton } from "@/app/duas/dua-for-marriage/PrintPdfButton";
-import { FitranaCalculator, ZakatCalculator } from "./ZakatCalculator";
+import { FitranaCalculator, ZakatCalculator, ZakatProvider } from "./ZakatCalculator";
 
 const title = "Zakat Calculator: Calculate Your Zakat in 2 Minutes";
 const description = "Free zakat calculator — work out your zakat in 2 minutes. Enter your cash, gold, silver and savings, and get your 2.5% zakat with the nisab explained.";
@@ -101,7 +101,7 @@ function plain(text: string) {
 }
 
 const toc = [
-  { id: "the-calculator", label: "The Calculator" },
+  { id: "the-calculator", label: "Calculate your zakat" },
   { id: "what-is-zakat", label: "What Is Zakat?" },
   { id: "the-formula", label: "The Formula" },
   { id: "what-counts-as-zakatable-wealth", label: "What Counts as Zakatable Wealth" },
@@ -280,11 +280,20 @@ export default function ZakatCalculatorPage() {
     <PageShell crumbs={[{ name: "Home", href: "/" }, { name: "Zakat Calculator" }]}>
       <JsonLd data={webPageSchema} />
       <JsonLd data={faqSchema} />
-      <header className="space-y-4">
-        <h1 className="font-display text-4xl leading-tight sm:text-5xl">{"Muslim Zakat Calculator: Calculate Your Zakat in 2 Minutes"}</h1>
-        <p className="leading-[1.7]"><em>{"Written and maintained by Muhammad Suleman."}</em></p>
-        <P t={`**Zakat is 2.5% of your net zakatable wealth — cash, gold, silver, savings, business stock and money owed to you, minus your debts — paid once a lunar year, if that wealth is at or above the nisab.** Enter your assets below and the calculator does the rest. All calculations happen in your browser. Nothing you enter is sent anywhere or stored.`} />
+      <ZakatProvider>
+      <header className="space-y-3">
+        <h1 className="font-display text-3xl leading-tight sm:text-5xl">{"Muslim Zakat Calculator: Calculate Your Zakat in 2 Minutes"}</h1>
+        <P t={`**Zakat is 2.5% of your net zakatable wealth above the nisab, paid once a lunar year.** Enter your assets below — the result updates as you type.`} />
       </header>
+
+      <section id="the-calculator" aria-label="Zakat calculator" className="scroll-mt-24">
+        <ZakatCalculator />
+      </section>
+
+      <div className="space-y-4">
+        <p className="leading-[1.7]"><em>{"Written and maintained by Muhammad Suleman."}</em></p>
+        <P t={`**Zakat is 2.5% of your net zakatable wealth — cash, gold, silver, savings, business stock and money owed to you, minus your debts — paid once a lunar year, if that wealth is at or above the nisab.** Enter your assets in the calculator above and it does the rest. All calculations happen in your browser. Nothing you enter is sent anywhere or stored.`} />
+      </div>
       <nav aria-label="Table of contents" className="space-y-3">
         <p className="font-display text-3xl text-[var(--ink)]">Table of contents</p>
         <ol className="list-decimal space-y-2 pl-5">
@@ -295,10 +304,6 @@ export default function ZakatCalculatorPage() {
           ))}
         </ol>
       </nav>
-
-      <Section id="the-calculator" title="The Calculator">
-        <ZakatCalculator />
-      </Section>
 
       <Section id="what-is-zakat" title="What Is Zakat?">
         <P t={`Zakat is one of the Five Pillars of Islam — an obligatory annual charity of 2.5% on a Muslim's savings and wealth that exceeds the nisab threshold and has been held for one full lunar year. When the Prophet ﷺ sent Mu'adh ibn Jabal to Yemen, he told him: "Teach them that Allah has made it obligatory for them to pay the Zakat from their property, and it is to be taken from the wealthy among them and given to the poor." (Bukhari 1395, Muslim 19)`} />
@@ -453,6 +458,7 @@ export default function ZakatCalculatorPage() {
       </p>
 
       <PrintPdfButton />
+      </ZakatProvider>
     </PageShell>
   );
 }
