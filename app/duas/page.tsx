@@ -253,6 +253,12 @@ const pillarCards = [
     description:
       "Duas for marriage and a righteous spouse — with Arabic, transliteration and translation, and every source checked.",
   },
+  {
+    href: "/duas/dua-for-protection",
+    title: "Dua for Protection",
+    description:
+      "Duas for protection from evil eye, shaytan and harm — with Arabic, transliteration and translation, and every source checked.",
+  },
 ];
 
 function ToTop() {
