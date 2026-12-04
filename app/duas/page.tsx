@@ -205,6 +205,12 @@ const pillarCards = [
     description:
       "Dua for sleeping in Arabic, transliteration and English translation — the Prophet's bedtime duas, Ayat al-Kursi, the three Quls and the waking dua.",
   },
+  {
+    href: "/duas/dua-for-travelling",
+    title: "Dua for Travelling",
+    description:
+      "The Prophet's travel dua in Arabic, transliteration and translation — plus duas for leaving home, plane, car and returning home.",
+  },
 ];
 
 function ToTop() {
