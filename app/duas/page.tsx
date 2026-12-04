@@ -235,6 +235,12 @@ const pillarCards = [
     description:
       "Duas for exams, studying, memory, results, interviews, jobs and business — with Arabic, transliteration and translation, and every source checked.",
   },
+  {
+    href: "/duas/dua-for-rizq",
+    title: "Dua for Rizq",
+    description:
+      "Duas for rizq, wealth, provision and debt relief — with Arabic, transliteration and translation, and every source checked.",
+  },
 ];
 
 function ToTop() {
