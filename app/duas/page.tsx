@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check as CheckIcon, Info } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { TextLink } from "@/components/content/PageShell";
+import { ButtonLink, Container, Eyebrow, SectionHeader, textLink } from "@/components/home/ui";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/i18n/locales";
 import { DuaCard } from "./DuaCard";
@@ -166,19 +168,37 @@ const faqSchema = {
   })),
 };
 
-function Check() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--green)]">
-      <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M6 10.2 8.6 13 14 7.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const pillarCards = [
+  {
+    href: "/duas/dua-qunoot",
+    kicker: "Featured pillar on this site:",
+    title: "Dua Qunoot — Arabic, Transliteration and English Translation (Witr & Hanafi)",
+    description: "— our full guide, with both wordings, line-by-line translation, and the step-by-step Witr method.",
+  },
+  {
+    href: "/duas/sayyidul-istighfar",
+    title: "Sayyidul Istighfar",
+    description:
+      "The master dua for forgiveness — full Arabic text, transliteration, English translation, word-by-word meaning, benefits and when to recite it. (Sahih al-Bukhari 6306)",
+  },
+  {
+    href: "/duas/istikhara-dua",
+    title: "Istikhara Dua",
+    description:
+      "How to pray Salat al-Istikhara step by step — Arabic, transliteration, English translation, when to pray it, and whether you need a dream. (Sahih al-Bukhari 1166)",
+  },
+  {
+    href: "/duas/dua-after-salah",
+    title: "Dua After Salah",
+    description:
+      "What to say after Salah — the complete Sunnah adhkar after every fard prayer: Arabic, transliteration, translation, Ayat al-Kursi, Tasbih Fatima and the Fajr duas.",
+  },
+];
 
 function ToTop() {
   return (
     <p>
-      <a href="#top" className="text-sm text-[var(--green-2)] underline decoration-[var(--gold)] underline-offset-4">
+      <a href="#top" className={`${textLink} text-sm`}>
         Back to top
       </a>
     </p>
@@ -187,85 +207,144 @@ function ToTop() {
 
 function Section({ id, number, title, children }: { id: string; number: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-28 space-y-4 border-t border-[var(--line)] pt-10">
-      <p className="eyebrow">{number}</p>
-      <h2 className="font-display text-3xl leading-tight">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 space-y-5 border-t border-[var(--line)] pt-12 sm:pt-16">
+      <Eyebrow>{number}</Eyebrow>
+      <h2 id={`${id}-title`} className="font-display text-3xl leading-[1.12] sm:text-4xl">{title}</h2>
       {children}
     </section>
   );
 }
 
-const th = "border-b border-[var(--line)] bg-[var(--band)] px-3 py-3 font-medium text-[var(--ink)]";
-const td = "border-b border-[var(--line)] px-3 py-3 align-top whitespace-normal leading-relaxed";
+const tableWrap = "overflow-x-auto rounded-[1.5rem] border border-[var(--line)] bg-[var(--bg-elevated)]";
+const th = "bg-[var(--band)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]";
+const td = "border-t border-[var(--line)] px-5 py-4 align-top whitespace-normal leading-relaxed";
+const quote = "ink rounded-[1.5rem] border border-[var(--line)] border-l-4 border-l-[var(--gold-soft)] bg-[var(--bg-elevated)] p-5 leading-[1.7] sm:p-6";
 
 export default function DuasPage() {
   return (
-    <div id="top" className="site-container py-8">
+    <div id="top">
       <JsonLd data={pageSchema} />
       <JsonLd data={faqSchema} />
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Duas" }]} />
 
-      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
-        <div className="min-w-0 space-y-10">
-          <header className="space-y-6">
-            <h1 className="font-display text-[2rem] leading-tight sm:text-5xl">{h1}</h1>
-            <section id="quick-answer" className="rounded-3xl border border-[var(--line)] border-l-4 border-l-[var(--gold)] bg-[var(--bg-elevated)] p-5 sm:p-6">
-              <h2 className="font-display text-3xl">Quick Answer</h2>
-              <p className="mt-3 leading-[1.7]">
-                <strong className="ink">{`Dua is a direct supplication to Allah — asking Him, in your own words or in the words taught in the Quran and Sunnah, for help, forgiveness, protection, or anything you need.`}</strong>
-                {` It is an act of worship in itself. The Prophet Muhammad (ﷺ) said, "Dua is worship" (Sunan at-Tirmidhi 3372). You can make dua in Arabic or in your own language, at any time, in any place — and the duas on this page are the ones Muslims use every day: before and after eating, when leaving home, when travelling, in the mosque, for study and exams, for health, and for protection.`}
-              </p>
+      <section aria-labelledby="duas-hero-title" className="relative overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_20%,rgba(201,169,97,0.18),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(11,37,69,0.07),transparent_70%)]" />
+        <div aria-hidden className="geo-pattern-light pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <Container className="relative py-6 sm:py-8 lg:py-10">
+          <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Duas" }]} />
+          <header className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-14">
+            <h1 id="duas-hero-title" className="font-display text-[2.15rem] leading-[1.08] sm:text-5xl lg:col-span-6 lg:text-[2.6rem] xl:text-[3.1rem]">
+              {h1}
+            </h1>
+            <section
+              id="quick-answer"
+              aria-labelledby="quick-answer-title"
+              className="flex gap-4 rounded-[1.5rem] border border-[var(--line)] border-l-4 border-l-[var(--gold-soft)] bg-[var(--bg-elevated)] p-5 shadow-[0_24px_50px_-34px_rgba(11,37,69,0.45)] sm:p-6 lg:col-span-6"
+            >
+              <Info aria-hidden size={20} className="mt-1.5 shrink-0 text-[var(--gold)]" />
+              <div>
+                <h2 id="quick-answer-title" className="font-display text-2xl">Quick Answer</h2>
+                <p className="mt-2 leading-[1.7]">
+                  <strong className="ink">{`Dua is a direct supplication to Allah — asking Him, in your own words or in the words taught in the Quran and Sunnah, for help, forgiveness, protection, or anything you need.`}</strong>
+                  {` It is an act of worship in itself. The Prophet Muhammad (ﷺ) said, "Dua is worship" (Sunan at-Tirmidhi 3372). You can make dua in Arabic or in your own language, at any time, in any place — and the duas on this page are the ones Muslims use every day: before and after eating, when leaving home, when travelling, in the mosque, for study and exams, for health, and for protection.`}
+                </p>
+              </div>
             </section>
-            <div>
-              <p className="font-medium">Key takeaways</p>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {[
-                  "Dua means calling on Allah. It is different from Salah (the five daily prayers) and from Dhikr (remembering Allah) — see the table below.",
-                  "Every dua on this page gives you three things: the Arabic text, a simple Roman transliteration you can read without Arabic, and a plain English translation.",
-                  "Start with one dua a day. The 7-day plan at the end of this page shows you which one to learn first.",
-                  "All duas here are from the Quran or from authentic Hadith collections, with the source named under each one. Where scholars differ, we say so.",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg-elevated)] p-4 leading-[1.7]">
-                    <Check />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <nav aria-label="Find your dua" className="flex flex-wrap gap-2">
-              {pills.map(([label, id]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-[var(--line)] bg-[var(--bg-elevated)] px-4 py-2 text-sm text-[var(--ink)]"
-                >
-                  {label}
-                </a>
-              ))}
-            </nav>
-            <MobileContents items={nav} />
           </header>
+        </Container>
+      </section>
 
-          <section id="contents" className="space-y-3">
-            <h2 className="font-display text-3xl">Contents</h2>
-            <ol className="list-decimal space-y-2 pl-5 leading-[1.7]">
+      <section id="explore-duas" aria-labelledby="explore-duas-title" className="scroll-mt-20 pb-12 sm:pb-16">
+        <Container>
+          <SectionHeader id="explore-duas-title" title="Explore the Duas" />
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {pillarCards.map((card, index) => (
+              <li key={card.href}>
+                <article className="group relative flex h-full flex-col rounded-[1.75rem] border border-[var(--line)] bg-[var(--bg-elevated)] p-6 shadow-[0_1px_0_rgba(11,37,69,0.04)] transition-[transform,box-shadow,border-color] duration-300 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-[var(--gold)] hover:border-[var(--gold-soft)] hover:shadow-[0_24px_50px_-28px_rgba(11,37,69,0.45)] motion-safe:hover:-translate-y-1">
+                  <div className="flex items-center justify-between">
+                    <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--navy)] font-display text-sm text-[#e3c77f]">
+                      {index + 1}
+                    </span>
+                    <ArrowUpRight aria-hidden size={18} className="text-[var(--muted)] transition-colors group-hover:text-[var(--gold)]" />
+                  </div>
+                  {card.kicker ? (
+                    <p className="mt-5">
+                      <strong className="eyebrow">{card.kicker}</strong>
+                    </p>
+                  ) : null}
+                  <h3 className={`${card.kicker ? "mt-2" : "mt-5"} font-display text-xl leading-snug`}>
+                    <Link href={card.href} className="text-[var(--ink)] focus-visible:outline-none after:absolute after:inset-0 after:rounded-[1.75rem]">
+                      {card.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-sm leading-6">{card.description}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-label="Find your dua and key takeaways" className="border-y border-[var(--line)] bg-[var(--bg-elevated)] py-12 sm:py-16">
+        <Container className="space-y-10">
+          <nav aria-label="Find your dua">
+            <ul className="flex flex-wrap gap-2">
+              {pills.map(([label, id]) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--gold-soft)]"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="ink font-semibold">Key takeaways</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                "Dua means calling on Allah. It is different from Salah (the five daily prayers) and from Dhikr (remembering Allah) — see the table below.",
+                "Every dua on this page gives you three things: the Arabic text, a simple Roman transliteration you can read without Arabic, and a plain English translation.",
+                "Start with one dua a day. The 7-day plan at the end of this page shows you which one to learn first.",
+                "All duas here are from the Quran or from authentic Hadith collections, with the source named under each one. Where scholars differ, we say so.",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4 text-sm leading-6">
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--navy)] text-[#e3c77f]">
+                    <CheckIcon size={17} />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <Container className="py-12 sm:py-16">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-12 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
+        <div className="min-w-0 space-y-12">
+          <section id="contents" aria-labelledby="contents-title" className="scroll-mt-28 rounded-[1.75rem] border border-[var(--line)] bg-[var(--bg-elevated)] p-6 sm:p-8">
+            <h2 id="contents-title" className="font-display text-3xl leading-[1.12]">Contents</h2>
+            <ol className="mt-5 list-decimal gap-x-10 space-y-2 pl-5 leading-[1.7] marker:font-display marker:text-[var(--gold)] md:columns-2">
               {nav.map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className="text-[var(--green-2)] underline decoration-[var(--gold)] underline-offset-4">
+                <li key={item.id} className="break-inside-avoid">
+                  <a href={`#${item.id}`} className={textLink}>
                     {item.label}
                   </a>
                 </li>
               ))}
             </ol>
           </section>
+          <MobileContents items={nav} />
 
           <Section id="what-is-dua" number="01" title="What Is Dua in Islam?">
             <p className="leading-[1.7]">{`Dua (also written du'a, duaa) is the Arabic word for supplication — turning to Allah and asking Him. Allah says in the Quran:`}</p>
-            <blockquote className="rounded-2xl border border-[var(--line)] bg-[var(--band)] p-4 leading-[1.7]">
+            <blockquote className={quote}>
               {`"And when My servants ask you about Me, indeed I am near. I respond to the call of the caller when he calls upon Me." — Quran 2:186`}
             </blockquote>
             <p className="leading-[1.7]">And:</p>
-            <blockquote className="rounded-2xl border border-[var(--line)] bg-[var(--band)] p-4 leading-[1.7]">
+            <blockquote className={quote}>
               {`"And your Lord says: Call upon Me, I will answer you." — Quran 40:60`}
             </blockquote>
             <p className="leading-[1.7]">{`That is the whole idea of this page. Dua is not a ritual you need a scholar for, and it is not only for big problems. The Prophet (ﷺ) taught short duas for the smallest moments of the day — eating, entering your home, boarding a bus — so that remembering Allah becomes part of ordinary life, not something separate from it.`}</p>
@@ -274,7 +353,7 @@ export default function DuasPage() {
 
           <Section id="difference" number="02" title="Dua vs Dhikr vs Salah — What's the Difference?">
             <p className="leading-[1.7]">People mix these three up. They are related, but they are not the same thing.</p>
-            <div className="overflow-x-auto" tabIndex={0} aria-label="Dua vs Dhikr vs Salah">
+            <div className={tableWrap} tabIndex={0} aria-label="Dua vs Dhikr vs Salah">
               <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
                 <thead>
                   <tr>
@@ -292,8 +371,8 @@ export default function DuasPage() {
                     ["Example", "\"O Allah, grant me success in my exam\"", "SubhanAllah, Alhamdulillah, Allahu Akbar", "Fajr, Dhuhr, Asr, Maghrib, Isha"],
                   ].map((row, index) => (
                     <tr key={row[0]} className={index % 2 ? "bg-[var(--band)]/60" : undefined}>
-                      {row.map((cell) => (
-                        <td key={cell} className={td}>{cell}</td>
+                      {row.map((cell, column) => (
+                        <td key={column} className={column === 0 ? `${td} ink font-medium` : td}>{cell}</td>
                       ))}
                     </tr>
                   ))}
@@ -344,7 +423,7 @@ export default function DuasPage() {
 
           <Section id="which-dua" number="04" title="Which Dua, When? — The Quick Table">
             <p className="leading-[1.7]">If you came here for one dua, find it here first.</p>
-            <div className="overflow-x-auto" tabIndex={0} aria-label="Which Dua, When?">
+            <div className={tableWrap} tabIndex={0} aria-label="Which Dua, When?">
               <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
                 <thead>
                   <tr>
@@ -742,7 +821,7 @@ export default function DuasPage() {
               <TextLink href="/">TasbihHub counter</TextLink>
               {` to count, so you actually do it instead of just reading it.`}
             </p>
-            <div className="hidden overflow-x-auto md:block" tabIndex={0} aria-label="7-day daily duas plan">
+            <div className={`hidden md:block ${tableWrap}`} tabIndex={0} aria-label="7-day daily duas plan">
               <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
                 <thead>
                   <tr>
@@ -764,8 +843,8 @@ export default function DuasPage() {
             </div>
             <ol className="space-y-3 md:hidden">
               {plan.map((row) => (
-                <li key={row[0]} className="rounded-2xl border border-[var(--line)] bg-[var(--bg-elevated)] p-4">
-                  <p className="ink font-medium">{row[0]}</p>
+                <li key={row[0]} className="rounded-[1.5rem] border border-[var(--line)] bg-[var(--bg-elevated)] p-5">
+                  <p className="font-display text-lg text-[var(--gold)]">{row[0]}</p>
                   <p className="mt-2 leading-[1.7]"><span className="ink">Learn this dua: </span>{row[1]}</p>
                   <p className="leading-[1.7]"><span className="ink">When to say it: </span>{row[2]}</p>
                 </li>
@@ -775,36 +854,11 @@ export default function DuasPage() {
               <strong>How to practise with the counter:</strong>
               {` Open the TasbihHub counter, set your target to 3, and repeat the day's dua 3 times. The next day, add the new dua and repeat yesterday's once. By Day 7 you will have 7 duas you can say without looking — and that is the point of this page. A dua you can say from memory is worth more than a list of 100 you have only read.`}
             </p>
-            <p className="leading-[1.7]">
-              <strong>Featured pillar on this site:</strong>
-              {` `}
-              <TextLink href="/duas/dua-qunoot">Dua Qunoot — Arabic, Transliteration and English Translation (Witr & Hanafi)</TextLink>
-              {` — our full guide, with both wordings, line-by-line translation, and the step-by-step Witr method.`}
-            </p>
-            <Link
-              href="/duas/sayyidul-istighfar"
-              className="block rounded-3xl border border-[var(--line)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--gold-soft)]"
-            >
-              <span className="font-display text-2xl text-[var(--ink)]">Sayyidul Istighfar</span>
-              <span className="mt-2 block leading-[1.7]">The master dua for forgiveness — full Arabic text, transliteration, English translation, word-by-word meaning, benefits and when to recite it. (Sahih al-Bukhari 6306)</span>
-            </Link>
-            <Link
-              href="/duas/istikhara-dua"
-              className="block rounded-3xl border border-[var(--line)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--gold-soft)]"
-            >
-              <span className="font-display text-2xl text-[var(--ink)]">Istikhara Dua</span>
-              <span className="mt-2 block leading-[1.7]">How to pray Salat al-Istikhara step by step — Arabic, transliteration, English translation, when to pray it, and whether you need a dream. (Sahih al-Bukhari 1166)</span>
-            </Link>
-            <Link
-              href="/duas/dua-after-salah"
-              className="block rounded-3xl border border-[var(--line)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--gold-soft)]"
-            >
-              <span className="font-display text-2xl text-[var(--ink)]">Dua After Salah</span>
-              <span className="mt-2 block leading-[1.7]">What to say after Salah — the complete Sunnah adhkar after every fard prayer: Arabic, transliteration, translation, Ayat al-Kursi, Tasbih Fatima and the Fajr duas.</span>
-            </Link>
-            <Link href="/" className="inline-flex min-h-11 items-center rounded-full bg-[var(--green)] px-5 py-2.5 text-sm text-[#f7f3ea] dark:text-[#14241c]">
-              Practise today&apos;s dua — open the counter
-            </Link>
+            <div>
+              <ButtonLink href="/" icon={<ArrowRight size={16} />}>
+                Practise today&apos;s dua — open the counter
+              </ButtonLink>
+            </div>
             <ToTop />
           </Section>
 
@@ -866,6 +920,7 @@ export default function DuasPage() {
           </Section>
 
           <Section id="sources" number="18" title="Sources and a Note on Accuracy">
+            <div className="space-y-4 rounded-[1.75rem] border border-[var(--line)] bg-[var(--bg-elevated)] p-6 sm:p-8">
             <p className="leading-[1.7]">
               <strong>Sources used for this page:</strong>
               {` The Holy Quran (Surah Al-Baqarah 2:186, 2:201; Surah Al-A'raf 7:23; Surah Ta-Ha 20:25–28, 20:114; Surah Al-Furqan 25:74; Surah Az-Zukhruf 43:13–14; Surah Ghafir 40:60); Sahih al-Bukhari (614, 2202 and others); Sahih Muslim (2202 and others); Sunan Abi Dawud; Jami at-Tirmidhi (3372 and others); Sunan Ibn Majah; Sahih Ibn Hibban; and `}
@@ -880,11 +935,13 @@ export default function DuasPage() {
               <strong>A note, not a fatwa:</strong>
               {` This page shares duas from the Quran and authentic Hadith with their sources, so you can check them yourself. Where scholars differ — for example, on Salat al-Hajah, or on the exact wording of a dua that has more than one reported version — we have said so rather than presenting one view as the only view. For your own situation, especially for matters of worship and family, please consult your local imam or a qualified scholar.`}
             </p>
+            </div>
             <ToTop />
           </Section>
         </div>
         <SideContents items={nav} />
       </div>
+      </Container>
     </div>
   );
 }
