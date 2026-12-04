@@ -8,17 +8,18 @@ import { PrintPdfButton } from "./PrintPdfButton";
 
 const title =
   "Dua After Salah: What to Say After Prayer — Arabic, Transliteration, Translation & Tasbih Fatima";
+const metaTitle = "Dua After Salah: What to Say After Prayer";
 const description =
   "What to say after Salah: the complete Sunnah adhkar after every fard prayer — Arabic, transliteration and English translation, Ayat al-Kursi, Tasbih Fatima (33/33/34) and the Fajr duas.";
 const canonical = `${SITE_URL}/duas/dua-after-salah`;
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description:
     "What to say after Salah: the complete Sunnah adhkar after every fard prayer — Arabic, transliteration, translation, Tasbih Fatima and Fajr duas.",
   alternates: { canonical },
   openGraph: {
-    title,
+    title: metaTitle,
     description,
     url: canonical,
     siteName: "Tasbih Hub",

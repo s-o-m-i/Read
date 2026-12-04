@@ -8,17 +8,18 @@ import { PrintPdfButton } from "./PrintPdfButton";
 
 const title =
   "Istikhara Dua: How to Pray Salat al-Istikhara — Arabic, Transliteration, Translation & Steps";
+const metaTitle = "Istikhara Dua: How to Pray Salat al-Istikhara";
 const description =
   "Istikhara dua in Arabic, transliteration and English translation (Sahih al-Bukhari 1166). Learn how to pray Salat al-Istikhara step by step, when to pray it, whether you need a dream, and what to do after.";
 const canonical = `${SITE_URL}/duas/istikhara-dua`;
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description:
     "Istikhara dua in Arabic, transliteration and English translation — how to pray Salat al-Istikhara step by step, when to pray it, and dreams.",
   alternates: { canonical },
   openGraph: {
-    title,
+    title: metaTitle,
     description,
     url: canonical,
     siteName: "Tasbih Hub",

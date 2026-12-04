@@ -7,17 +7,18 @@ import { CopyButton } from "../dua-qunoot/CopyButton";
 
 const title =
   "Sayyidul Istighfar: The Master Dua for Forgiveness (Arabic, Transliteration, Translation & Benefits)";
+const metaTitle = "Sayyidul Istighfar: The Master Dua for Forgiveness";
 const description =
   "Sayyidul Istighfar is the most superior dua for forgiveness (Sahih al-Bukhari 6306). Read the full Arabic text, easy transliteration, English translation, word-by-word meaning, benefits and when to recite it.";
 const canonical = `${SITE_URL}/duas/sayyidul-istighfar`;
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description:
     "Sayyidul Istighfar in Arabic, transliteration and English translation — the master dua for forgiveness, with meaning, benefits and FAQs.",
   alternates: { canonical },
   openGraph: {
-    title,
+    title: metaTitle,
     description,
     url: canonical,
     siteName: "Tasbih Hub",

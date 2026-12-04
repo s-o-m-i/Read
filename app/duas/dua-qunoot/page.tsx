@@ -6,17 +6,18 @@ import { SITE_URL } from "@/lib/i18n/locales";
 import { CopyButton, PrintPdfButton } from "./CopyButton";
 
 const title = "Dua Qunoot in Arabic, Transliteration and English Translation (Witr & Hanafi)";
+const metaTitle = "Dua Qunoot: Arabic, Transliteration & Translation";
 const description =
   "Dua Qunoot in Arabic, simple Roman English transliteration and English translation. Both wordings — Allahumma ihdini (al-Hasan) and the Hanafi Allahumma inna nasta'inuka — with when to recite it in Witr, step-by-step method, and PDF.";
 const canonical = `${SITE_URL}/duas/dua-qunoot`;
 
 export const metadata: Metadata = {
-  title,
+  title: metaTitle,
   description:
     "Dua Qunoot in Arabic, transliteration and English translation — both wordings (al-Hasan and Hanafi), with Witr method, when to recite it, and FAQs.",
   alternates: { canonical },
   openGraph: {
-    title,
+    title: metaTitle,
     description,
     url: canonical,
     siteName: "Tasbih Hub",
