@@ -59,6 +59,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Countdown to Ramadan 2027 with Suhoor and Iftar times for your city.",
     cta: "See the countdown",
   },
+  {
+    href: "/quran-khatm-planner",
+    title: "Quran Khatm Planner",
+    description: "Plan your khatm with a day-by-day schedule, and tick each day off as you read.",
+    cta: "Plan your khatm",
+  },
 ];
 
 const cardClass =
