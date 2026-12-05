@@ -77,6 +77,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Track your five daily prayers and build a streak.",
     cta: "Open the tracker",
   },
+  {
+    href: "/my-progress",
+    title: "My Progress",
+    description: "Your prayers, dhikr and Quran in one place.",
+    cta: "See your progress",
+  },
 ];
 
 const cardClass =
