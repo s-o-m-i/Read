@@ -65,6 +65,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Plan your khatm with a day-by-day schedule, and tick each day off as you read.",
     cta: "Plan your khatm",
   },
+  {
+    href: "/prayer-times",
+    title: "Prayer Times",
+    description: "Accurate prayer times for your city, with a countdown to the next prayer.",
+    cta: "See today's times",
+  },
 ];
 
 const cardClass =
