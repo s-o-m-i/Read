@@ -89,6 +89,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Convert between Gregorian and Hijri dates.",
     cta: "Convert a date",
   },
+  {
+    href: "/how-to-pray",
+    title: "How to Pray",
+    description: "Learn how to pray Salah step by step.",
+    cta: "Open the guide",
+  },
 ];
 
 const cardClass =
