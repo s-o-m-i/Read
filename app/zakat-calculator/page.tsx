@@ -6,7 +6,9 @@ import { SITE_URL } from "@/lib/i18n/locales";
 import { PrintPdfButton } from "@/app/duas/dua-for-marriage/PrintPdfButton";
 import { FitranaCalculator, ZakatCalculator, ZakatProvider } from "./ZakatCalculator";
 
-const title = "Zakat Calculator: Calculate Your Zakat in 2 Minutes";
+const title = "Muslim Zakat Calculator: Calculate Your Zakat in 2 Minutes";
+// Twitter card and WebPage schema name were left on the previous wording (only the title tag and Open Graph title were changed).
+const previousTitle = "Zakat Calculator: Calculate Your Zakat in 2 Minutes";
 const description = "Free zakat calculator — work out your zakat in 2 minutes. Enter your cash, gold, silver and savings, and get your 2.5% zakat with the nisab explained.";
 const canonical = "https://tasbihhub.com/zakat-calculator";
 
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: previousTitle,
     description,
   },
 };
@@ -130,7 +132,7 @@ const faqSchema = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: title,
+  name: previousTitle,
   description,
   url: canonical,
   inLanguage: "en",
