@@ -48,8 +48,10 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     cta: "Calculate your zakat",
   },
   {
+    href: "/qibla-finder",
     title: "Qibla Finder",
     description: "Find the Qibla direction from your location.",
+    cta: "Find your Qibla",
   },
 ];
 
