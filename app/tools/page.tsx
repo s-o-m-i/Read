@@ -71,6 +71,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Accurate prayer times for your city, with a countdown to the next prayer.",
     cta: "See today's times",
   },
+  {
+    href: "/prayer-tracker",
+    title: "Prayer Tracker",
+    description: "Track your five daily prayers and build a streak.",
+    cta: "Open the tracker",
+  },
 ];
 
 const cardClass =
