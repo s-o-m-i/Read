@@ -271,6 +271,12 @@ const pillarCards = [
     description:
       "Dua for Hajat (Salat al-Hajah) — the prayer of need, how to pray it, and the duas to make, with every source checked.",
   },
+  {
+    href: "/duas/dua-for-iftar",
+    title: "Dua for Iftar",
+    description:
+      "The authentic dua for breaking fast is short: \"Dhahaba az-zama'u, wabtallatil-'urooqu, wa thabatal-ajru in sha'a Allah\" — \"The thirst has gone, the veins are moistened, and the reward is established, if Allah wills.\"",
+  },
 ];
 
 function ToTop() {
