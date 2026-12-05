@@ -204,6 +204,7 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
   const stopCompassRef = useRef<(() => void) | null>(null);
   const smoothed = useRef<number | null>(null);
   const lastPaint = useRef(0);
+  const compassOnTap = useRef(false);
 
   const hasTouch = useSyncExternalStore(
     () => () => {},
@@ -219,6 +220,19 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
     autoStarted.current = true;
     // Deferred so no state is set synchronously inside the effect body.
     void Promise.resolve().then(() => findMe());
+
+    // On a phone or tablet, start the compass by default as well. Android and most browsers need no
+    // permission, so it starts right away. iOS Safari only allows the sensor after a tap, so there it
+    // starts on the first tap inside this tool (see onClickCapture) and the button stays as a backup.
+    const touch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    if (touch) {
+      const doe = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+      if (doe && typeof doe.requestPermission === "function") {
+        compassOnTap.current = true;
+      } else {
+        void Promise.resolve().then(() => enableCompass());
+      }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -360,7 +374,16 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
   const shown = needle ? cities.filter((city) => city.name.toLowerCase().includes(needle)) : cities;
 
   return (
-    <div className="rounded-3xl border-2 border-[var(--gold-soft)] bg-[var(--bg-elevated)] p-4 shadow-[0_24px_60px_-40px_rgba(11,37,69,0.5)] sm:p-6 lg:p-8">
+    <div
+      onClickCapture={(event) => {
+        // iOS: the first tap inside the tool is the user gesture that lets the compass start.
+        if (!compassOnTap.current) return;
+        compassOnTap.current = false;
+        if ((event.target as HTMLElement).closest("[data-compass-button]")) return;
+        void enableCompass();
+      }}
+      className="rounded-3xl border-2 border-[var(--gold-soft)] bg-[var(--bg-elevated)] p-4 shadow-[0_24px_60px_-40px_rgba(11,37,69,0.5)] sm:p-6 lg:p-8"
+    >
       <h2 className="font-display text-3xl sm:text-4xl">{"Find your Qibla direction"}</h2>
 
       <div className="mt-5 grid gap-6 lg:grid-cols-2">
@@ -495,6 +518,7 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
                   ) : null}
                   <button
                     type="button"
+                    data-compass-button
                     onClick={() => void enableCompass()}
                     disabled={compass === "starting"}
                     className={secondaryBtn}
