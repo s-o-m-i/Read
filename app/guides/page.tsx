@@ -8,6 +8,10 @@ export const metadata = {
   alternates: { canonical: "https://tasbihhub.com/guides" },
 };
 
+const featured = [
+  ["/guides/five-pillars-of-islam", "Five Pillars of Islam", "The five acts every Muslim builds their faith on — Shahada, Salah, Zakat, Sawm and Hajj."],
+] as const;
+
 const existing = [
   ["/dhikr-in-islam", "Dhikr in Islam", "Meaning, types, and a daily practice outline."],
   ["/ramadan-dhikr-guide", "Ramadan dhikr", "What to recite through the month."],
@@ -22,6 +26,14 @@ export default function GuidesPage() {
       <h1 className="font-display text-4xl sm:text-5xl">Guides</h1>
       <p className="text-[var(--muted)]">Longer reading, kept at the original addresses so existing links still resolve.</p>
       <ul className="space-y-3">
+        {featured.map(([href, title, copy]) => (
+          <li key={href}>
+            <Link href={href} className="block rounded-2xl border border-[var(--line)] p-4">
+              <h2 className="text-xl font-semibold">{title}</h2>
+              <p className="mt-1 text-sm text-[var(--muted)]">{copy}</p>
+            </Link>
+          </li>
+        ))}
         {GUIDES.map((guide) => (
           <li key={guide.slug}>
             <Link href={`/guides/${guide.slug}`} className="block rounded-2xl border border-[var(--line)] p-4">
