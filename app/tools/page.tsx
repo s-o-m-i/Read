@@ -83,6 +83,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Your prayers, dhikr and Quran in one place.",
     cta: "See your progress",
   },
+  {
+    href: "/hijri-date-converter",
+    title: "Hijri Date Converter",
+    description: "Convert between Gregorian and Hijri dates.",
+    cta: "Convert a date",
+  },
 ];
 
 const cardClass =
