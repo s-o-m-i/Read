@@ -13,6 +13,7 @@ const links = [
   ["/dhikr", "Dhikr"],
   ["/adhkar", "Adhkar"],
   ["/duas", "Duas"],
+  ["/tools", "Tools"],
   ["/asmaul-husna", "99 Names"],
   ["/guides", "Guides"],
   ["/blog", "Blog"],

@@ -281,6 +281,9 @@ export default function ZakatCalculatorPage() {
       <JsonLd data={webPageSchema} />
       <JsonLd data={faqSchema} />
       <ZakatProvider>
+      <p className="text-sm">
+        <TextLink href="/tools">← All Tools</TextLink>
+      </p>
       <header className="space-y-3">
         <h1 className="font-display text-3xl leading-tight sm:text-5xl">{"Muslim Zakat Calculator: Calculate Your Zakat in 2 Minutes"}</h1>
         <P t={`**Zakat is 2.5% of your net zakatable wealth above the nisab, paid once a lunar year.** Enter your assets below — the result updates as you type.`} />
