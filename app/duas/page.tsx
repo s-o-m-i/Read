@@ -283,6 +283,12 @@ const pillarCards = [
     description:
       "There is no fixed dua for suhoor in the Sunnah. What the fast needs is the niyyah — the intention — made in the heart before Fajr.",
   },
+  {
+    href: "/duas/dua-for-laylatul-qadr",
+    title: "Dua for Laylatul Qadr",
+    description:
+      "The dua the Prophet ﷺ taught 'A'ishah: \"Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni\" — the single most recommended supplication for the night.",
+  },
 ];
 
 function ToTop() {
