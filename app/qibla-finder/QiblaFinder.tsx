@@ -53,6 +53,48 @@ function distanceToKaaba(lat: number, lon: number): number {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
+/** City-centre coordinates for the built-in city list (names match the table on the page). Used only to name the nearest city. */
+const CITY_COORDS: Record<string, [number, number]> = {
+  Karachi: [24.8607, 67.0011],
+  Lahore: [31.5204, 74.3587],
+  Islamabad: [33.6844, 73.0479],
+  Rawalpindi: [33.5651, 73.0169],
+  Dubai: [25.2048, 55.2708],
+  Jeddah: [21.4858, 39.1925],
+  Madinah: [24.5247, 39.5692],
+  Istanbul: [41.0082, 28.9784],
+  Delhi: [28.6139, 77.209],
+  London: [51.5074, -0.1278],
+  Paris: [48.8566, 2.3522],
+  "New York": [40.7128, -74.006],
+  Toronto: [43.6532, -79.3832],
+  Chicago: [41.8781, -87.6298],
+  Houston: [29.7604, -95.3698],
+  "Los Angeles": [34.0522, -118.2437],
+  Jakarta: [-6.2088, 106.8456],
+  "Kuala Lumpur": [3.139, 101.6869],
+  Sydney: [-33.8688, 151.2093],
+};
+
+function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const dPhi = rad(lat2 - lat1);
+  const dLambda = rad(lon2 - lon1);
+  const a = Math.sin(dPhi / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLambda / 2) ** 2;
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+/** Closest city from the built-in list, or null if the list has no coordinates. */
+function nearestCity(lat: number, lon: number, names: string[]): { name: string; km: number } | null {
+  let best: { name: string; km: number } | null = null;
+  for (const name of names) {
+    const point = CITY_COORDS[name];
+    if (!point) continue;
+    const km = distanceKm(lat, lon, point[0], point[1]);
+    if (!best || km < best.km) best = { name, km };
+  }
+  return best;
+}
+
 function compassWord(bearing: number): string {
   return POINTS[Math.round(bearing / 22.5) % 16];
 }
@@ -73,6 +115,7 @@ type Result = {
   approximate: boolean;
   label: string;
   coords?: { lat: number; lon: number };
+  nearest?: { name: string; km: number };
 };
 
 type Notice = { kind: "info" | "problem"; text: string } | null;
@@ -149,7 +192,8 @@ function Dial({ bearing, heading }: { bearing: number; heading: number }) {
 export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
   const [result, setResult] = useState<Result | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
-  const [locating, setLocating] = useState(false);
+  // Starts true: the page asks for the location once on load (see the effect below).
+  const [locating, setLocating] = useState(true);
   const [query, setQuery] = useState("");
   const [latText, setLatText] = useState("");
   const [lonText, setLonText] = useState("");
@@ -167,6 +211,17 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
     () => false,
   );
 
+  // Ask for the location exactly once when the page loads. A denial, a closed prompt or a timeout
+  // is never retried automatically — the city list stays available and the button retries.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (autoStarted.current) return;
+    autoStarted.current = true;
+    // Deferred so no state is set synchronously inside the effect body.
+    void Promise.resolve().then(() => findMe());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Stop listening to the sensor when the page closes.
   useEffect(() => {
     return () => {
@@ -183,12 +238,14 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
       approximate: false,
       label,
       coords: { lat, lon },
+      nearest: nearestCity(lat, lon, cities.map((city) => city.name)) ?? undefined,
     });
   }
 
   function findMe() {
     setNotice(null);
     if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setLocating(false);
       setNotice({ kind: "problem", text: NO_LOCATION_NOTE });
       return;
     }
@@ -310,7 +367,7 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
         <div className="space-y-5">
           <div className="space-y-3">
             <button type="button" onClick={findMe} disabled={locating} className={primaryBtn}>
-              {locating ? "Finding your location…" : "Find my Qibla"}
+              {locating ? "Detecting your location…" : "Detect my location again"}
             </button>
             {notice ? (
               <p
@@ -408,6 +465,11 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
                   {"Distance to Makkah: "}
                   <strong data-testid="qibla-distance">{`${result.approximate ? "≈ " : ""}${Math.round(result.km).toLocaleString("en-US")} km`}</strong>
                 </p>
+                {result.nearest ? (
+                  <p className="mt-2 text-base text-[var(--ink)]" data-testid="qibla-nearest">
+                    {`Nearest city: ${result.nearest.name}${result.nearest.km > 100 ? ` (≈ ${Math.round(result.nearest.km).toLocaleString("en-US")} km away)` : ""}`}
+                  </p>
+                ) : null}
                 {result.coords ? (
                   <p className={`${noteClass} mt-2`} data-testid="qibla-coords">
                     {`${result.label}: ${fmtCoord(result.coords.lat, "N", "S")}, ${fmtCoord(result.coords.lon, "E", "W")}`}
@@ -444,9 +506,13 @@ export function QiblaFinder({ cities }: { cities: QiblaCity[] }) {
                 <p className={noteClass}>{"On a phone, a live compass dial appears here. On a desktop, read the bearing above."}</p>
               )}
             </div>
+          ) : locating ? (
+            <p role="status" className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 text-base text-[var(--ink)]">
+              {"Detecting your location…"}
+            </p>
           ) : (
             <p className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 text-base text-[var(--ink)]">
-              {"Tap “Find my Qibla”, or pick your city, to see your bearing and distance to Makkah."}
+              {"Pick your city below, or tap “Detect my location again”, to see your bearing and distance to Makkah."}
             </p>
           )}
         </section>
