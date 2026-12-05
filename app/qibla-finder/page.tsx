@@ -55,11 +55,11 @@ const cities: QiblaCity[] = [
 const faqs: { question: string; answer: string }[] = [
   {
     question: "1. Which direction is the Qibla from my location?",
-    answer: `Tap "Find my Qibla" above and allow location — the tool shows your exact bearing in degrees from true north, plus the distance to Makkah. Or pick your city from the table: from Karachi it is about 268° (west), from London about 119°, from New York about 58°.`,
+    answer: `The page detects your location automatically when it loads and shows your exact bearing in degrees from true north, plus the distance to Makkah. If location is blocked, tap "Detect my location again" or pick your city from the table: from Karachi it is about 268° (west), from London about 119°, from New York about 58°.`,
   },
   {
     question: "2. How do I find the Qibla with my phone?",
-    answer: `Open this page on your phone, tap "Find my Qibla", allow location and compass access, hold the phone flat and level away from metal, and turn until the Kaaba marker sits at the top of the dial.`,
+    answer: `Open this page on your phone and allow location and compass access when asked — the direction appears automatically. Hold the phone flat and level away from metal, and turn until the Kaaba marker sits at the top of the dial.`,
   },
   {
     question: "3. How do I find the Qibla without a compass?",
@@ -227,7 +227,7 @@ export default function QiblaFinderPage() {
       <Section id="how-to-use-the-qibla-finder" title="How to use the Qibla finder (3 steps)">
         <Ol
           items={[
-            `**Tap "Find my Qibla"** and allow location. Your location stays in your browser — it is never stored or sent.`,
+            `**Allow location when asked.** The page detects your location automatically when it loads and shows your Qibla direction right away. Your location stays in your browser — it is never stored or sent. If you blocked location, tap "Detect my location again" or pick your city below instead.`,
             `**On a phone, allow the compass** (iOS asks with a tap), hold the phone flat and level, away from metal and magnets, and turn until the Kaaba marker sits at the top of the dial.`,
             `**No compass? Use the bearing.** On a desktop, or if your phone has no compass sensor, read the degrees (e.g. 268°) and face that bearing from true north using any compass — or use one of the sun methods below.`,
           ]}
