@@ -277,6 +277,12 @@ const pillarCards = [
     description:
       "The authentic dua for breaking fast is short: \"Dhahaba az-zama'u, wabtallatil-'urooqu, wa thabatal-ajru in sha'a Allah\" — \"The thirst has gone, the veins are moistened, and the reward is established, if Allah wills.\"",
   },
+  {
+    href: "/duas/dua-for-suhoor",
+    title: "Dua for Suhoor",
+    description:
+      "There is no fixed dua for suhoor in the Sunnah. What the fast needs is the niyyah — the intention — made in the heart before Fajr.",
+  },
 ];
 
 function ToTop() {
