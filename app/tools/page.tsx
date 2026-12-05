@@ -53,6 +53,12 @@ const tools: { href?: string; title: string; description: string; cta?: string }
     description: "Find the Qibla direction from your location.",
     cta: "Find your Qibla",
   },
+  {
+    href: "/ramadan-2027",
+    title: "Ramadan 2027",
+    description: "Countdown to Ramadan 2027 with Suhoor and Iftar times for your city.",
+    cta: "See the countdown",
+  },
 ];
 
 const cardClass =
